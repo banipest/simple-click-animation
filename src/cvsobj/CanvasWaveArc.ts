@@ -1,4 +1,4 @@
-import anime from 'animejs';
+import { animate, easeOutQuint } from '../anime';
 import CanvasArc from './CanvasArc';
 export default class CanvasWaveArc extends CanvasArc {
     constructor(e: MouseEvent) {
@@ -9,11 +9,11 @@ export default class CanvasWaveArc extends CanvasArc {
             radius: 1,
             lineWidth: 1
         };
-        anime({
-            targets: this.params,
-            radius: [0, 300],
-            lineWidth: [10, 0],
-            easing: 'easeOutQuint',
+        animate(this.params, {
+            radius: { from: 0, to: 300 },
+            lineWidth: { from: 10, to: 0 },
+        }, {
+            easing: easeOutQuint,
             duration: 1000,
             complete: this.onComplete.bind(this)
         });

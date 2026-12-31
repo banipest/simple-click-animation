@@ -1,5 +1,5 @@
 import CanvasObject from "./CanvasObject";
-import anime from "animejs";
+import { animate, easeOutQuint, linear, random } from "../anime";
 
 export interface CanvasPolyhedronParam {
     x:number,
@@ -40,19 +40,15 @@ export default class CanvasPolyhedron extends CanvasObject{
         };
 
 
-        var startAngle = anime.random(0,360);
-        anime({
-            targets: this.params,
-            easing: 'easeOutQuint',
+        var startAngle = random(0,360);
+        animate(this.params, {
+            lineWidth: { from: 3, to: 0 },
+            x: { from: e.clientX, to: random(e.clientX - distanceInterval, e.clientX + distanceInterval) },
+            y: { from: e.clientY, to: random(e.clientY - distanceInterval, e.clientY + distanceInterval) },
+            angle: { from: startAngle, to: startAngle + 360, easing: linear },
+        }, {
+            easing: easeOutQuint,
             duration: 1000,
-            lineWidth:[3,0],
-            
-            x: anime.random(e.clientX - distanceInterval, e.clientX + distanceInterval),
-            y: anime.random(e.clientY - distanceInterval, e.clientY + distanceInterval),
-            angle:{
-                value:[startAngle,startAngle + 360],
-                easing:"linear"
-            },
             complete: this.onComplete.bind(this)
         });
     }

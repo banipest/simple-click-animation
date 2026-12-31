@@ -1,29 +1,14 @@
 {
-  "dependencies": {
-    "animejs": "^3.2.2",
-    "object-hash": "^3.0.0"
-  },
-  "devDependencies": {
-    "@types/animejs": "^3.1.13",
-    "@types/object-hash": "^3.0.6",
-    "css-loader": "^7.1.4",
-    "gh-pages": "^6.3.0",
-    "html-webpack-plugin": "^5.6.4",
-    "style-loader": "^4.0.0",
-    "ts-loader": "^9.5.4",
-    "typescript": "^5.9.3",
-    "webpack": "^5.109.2",
-    "webpack-cli": "^7.2.2",
-    "webpack-dev-server": "^5.2.6"
-  },
-  "overrides": {
-    "uuid": "11.1.1"
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
   },
   "scripts": {
-    "build": "webpack",
-    "inspect": "webpack --watch",
-    "server": "webpack serve",
-    "deploy": "gh-pages -d dist"
+    "build": "node build.ts",
+    "inspect": "node --watch-path=src build.ts",
+    "server": "node --watch-path=src build.ts --serve",
+    "deploy": "git fetch origin gh-pages && git push origin $(git commit-tree HEAD:dist -p FETCH_HEAD -m \"Update site\"):refs/heads/gh-pages"
   },
-  "homepage": "https://byongshintv.github.io/simple-click-animation"
+  "homepage": "https://banipest.github.io/simple-click-animation"
 }

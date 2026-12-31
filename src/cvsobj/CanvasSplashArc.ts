@@ -1,4 +1,4 @@
-import anime from 'animejs';
+import { animate, easeOutCirc, random } from '../anime';
 import CanvasArc from './CanvasArc';
 export default class CanvasSplashArc extends CanvasArc {
     constructor(e: MouseEvent) {
@@ -9,12 +9,12 @@ export default class CanvasSplashArc extends CanvasArc {
             radius: 4,
         };
         var distanceInterval = 200;
-        anime({
-            targets: this.params,
-            x: anime.random(e.clientX - distanceInterval, e.clientX + distanceInterval),
-            y: anime.random(e.clientY - distanceInterval, e.clientY + distanceInterval),
-            radius: [8, 0],
-            easing: 'easeOutCirc',
+        animate(this.params, {
+            x: { from: e.clientX, to: random(e.clientX - distanceInterval, e.clientX + distanceInterval) },
+            y: { from: e.clientY, to: random(e.clientY - distanceInterval, e.clientY + distanceInterval) },
+            radius: { from: 8, to: 0 },
+        }, {
+            easing: easeOutCirc,
             duration: 700,
             complete: this.onComplete.bind(this)
         });

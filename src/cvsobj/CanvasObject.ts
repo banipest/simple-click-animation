@@ -1,13 +1,12 @@
 
-import hash from 'object-hash'
-import CanvasRenderPool from '../render/CanvasRendererPool'
+import type CanvasRenderPool from '../render/CanvasRendererPool'
 
 export default abstract class CanvasObject{
     protected pool:CanvasRenderPool
     protected hash:string
 
     constructor(){
-        this.hash = hash({test:Math.random()})    
+        this.hash = 'canvas-' + Math.random().toString(36).slice(2)    
     }
 
     /**

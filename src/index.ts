@@ -1,8 +1,7 @@
-import './style.css'
 import CanvasSplashArc from './cvsobj/CanvasSplashArc';
 import CanvasWaveArc from './cvsobj/CanvasWaveArc';
 import CanvasRenderPool from './render/CanvasRendererPool';
-import anime from 'animejs';
+import { random } from './anime';
 import CanvasPolyhedron from './cvsobj/CanvasPolyhedron';
 
 function onClick(e:MouseEvent,pool:CanvasRenderPool){
@@ -10,7 +9,7 @@ function onClick(e:MouseEvent,pool:CanvasRenderPool){
     pool
         .add( () => new CanvasSplashArc(e), 10 )
         .add( () => new CanvasWaveArc(e))
-        .add( () => new CanvasPolyhedron(e,{lineAmount:anime.random(3,6) }),20)
+        .add( () => new CanvasPolyhedron(e,{lineAmount:random(3,6) }),20)
 }
 
 var canvas:HTMLCanvasElement =document.querySelector("#main");
@@ -34,5 +33,5 @@ function click(x:number, y:number)
 
     el.dispatchEvent(ev);
 }
-console.log(anime.random(0,innerWidth))
-//setInterval(() => click(anime.random(0,innerWidth),anime.random(0,innerHeight)) ,500)
+console.log(random(0,innerWidth))
+//setInterval(() => click(random(0,innerWidth),random(0,innerHeight)) ,500)

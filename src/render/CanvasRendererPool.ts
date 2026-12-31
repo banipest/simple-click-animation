@@ -1,4 +1,4 @@
-import CanvasObject from "../cvsobj/CanvasObject";
+import type CanvasObject from "../cvsobj/CanvasObject";
 
 export default class CanvasRenderPool{
     private canvas: HTMLCanvasElement;
